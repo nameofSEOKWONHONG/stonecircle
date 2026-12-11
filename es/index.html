@@ -164,6 +164,7 @@
               Reproducción de música y vídeo, grabación y captura de pantalla, y compresión y edición de vídeo, todo junto.
               Sin códecs adicionales que instalar y sin tocar tus archivos originales.
             </p>
+            <p class="section-intro">Preparación de la versión 1.2.0 como descarga gratuita con funciones de suscripción. La nube, la grabación de pantalla, la compresión y edición de vídeo, la combinación de imágenes y las funciones de IA requieren una suscripción; la reproducción local de música y vídeo, las bibliotecas y listas, las descargas de enlaces y reproducción de URL, las capturas de pantalla y la visualización de fotos son gratuitas. Si la comprobación falla, no confirma la suscripción o detecta que ha caducado, se bloquean las nuevas tareas de suscripción y se solicita detener las que están en curso. Se conservan los archivos terminados y los ajustes de las cuentas. Los cargos del proveedor de IA son independientes. Consulta el precio, el período de facturación, la prueba y la renovación en la ventana de compra de Microsoft.</p>
             <div class="btn-row">
               <a class="btn btn-muz" href="https://apps.microsoft.com/detail/9NM8542VXQTM" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
@@ -216,6 +217,7 @@
             <h3>Reproducción de música y vídeo</h3>
             <p>Reproduce al momento MP3, WAV, M4A y otros formatos de música, además de tus vídeos. No necesitas instalar códecs ni VLC.</p>
             <ul>
+              <li>Reproducción directa de URL m3u8 (HLS) y MP4</li>
               <li>Aleatorio y repetición, listas de reproducción y presentaciones de fotos</li>
               <li>Pantalla completa y una ventana pequeña que sigue reproduciendo en otras páginas</li>
               <li>Subtítulos externos e integrados, traducción de SRT con IA</li>
@@ -252,6 +254,7 @@
             <p>Coloca varios vídeos en la línea de tiempo, recorta, divide, organiza pistas y añade fundidos antes de guardar un archivo nuevo.</p>
             <ul>
               <li>Exporta el fotograma actual como imagen</li>
+              <li>Combinar imágenes: arrastra imágenes a tamaño original, colócalas, redimensiónalas y gíralas libremente y combínalas en un solo PNG o JPEG (zoom, desplazamiento, cuadrícula y borrar todo)</li>
               <li>Sube el vídeo editado directamente a YouTube</li>
             </ul>
           </article>
@@ -370,6 +373,14 @@
             <p>Combina una pregunta, documentos, búsqueda web y páginas concretas. A la hora programada, la IA reúne el material, lo resume y te lo entrega como nota nueva.</p>
           </article>
           <article class="feature reveal">
+            <h3>Funciones básicas gratuitas y suscripción mensual (preparación de 1.2.0)</h3>
+            <p>YUMO prepara una aplicación básica gratuita con suscripción mensual. Las notas, alarmas, copias JSON y el acceso a datos existentes siguen siendo gratuitos. El nuevo chat de IA, las actas con IA, la generación de reglas con IA y la ejecución de Workflows en la instalación de la Store requieren una suscripción mensual activa. La clave de API y los cargos del proveedor de IA son independientes; un error al comprobar la suscripción no bloquea las funciones gratuitas. La grabación, la transcripción local y el enmascaramiento con reglas existentes también son gratuitos. Las tareas en curso pueden terminar y guardar sus resultados.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>Copia JSON de notas (preparación de 1.2.0)</h3>
+            <p>Exporta notas guardadas, alarmas y Workflows desde Configuración como JSON. Al importar se actualizan los IDs coincidentes y se añaden los nuevos, conservando los ausentes. Los Workflows nuevos o modificados se desactivan. No se incluyen ajustes de la aplicación, conexiones de IA ni cuentas de nube.</p>
+          </article>
+          <article class="feature reveal">
             <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
             <h3>AI Paste</h3>
             <p>Al pegar en un chat de IA, YUMO oculta números de tarjeta, correos electrónicos, claves de API, claves privadas y contraseñas, además de números de registro de residente y teléfonos de Corea.</p>
@@ -382,11 +393,25 @@
             <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></div>
             <h3>Actas de reunión</h3>
             <p>Graba a la vez el micrófono y el sonido del sistema, transcribe en tu PC con Whisper y deja que la IA organice el resumen, las decisiones y las tareas.</p>
+            <ul>
+              <li>Transcribe también archivos de audio existentes: WAV, MP3, M4A, MP4 y más</li>
+              <li>Descarga audio de OneDrive o Google Drive y transcríbelo al momento</li>
+              <li>Consulta el tamaño de la carpeta Recordings y elimínalo todo de una vez</li>
+            </ul>
+          </article>
+          <article class="feature reveal">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h8M9 17h6"/></svg></div>
+            <h3>Combinar PDF · Visor de PDF</h3>
+            <p>Ve tus PDF como tarjetas con miniatura de la primera página, arrástralas para ordenarlas y combínalas en un PDF nuevo. Todo se procesa en tu PC.</p>
+            <ul>
+              <li>Vista previa de cada tarjeta, mover antes o después</li>
+              <li>Abre PDF de tus fuentes de datos (local, OneDrive, Google Drive) con navegación por páginas, zoom y búsqueda (hasta 64 MiB, requiere WebView2 Runtime)</li>
+            </ul>
           </article>
         </div>
 
         <ol class="flow reveal" aria-label="Cómo se crean las actas de reunión">
-          <li><b>Grabar</b>Micrófono + sonido del sistema en un solo archivo</li>
+          <li><b>Grabar o importar</b>Micrófono + sonido del sistema, o un archivo de audio del PC o la nube</li>
           <li><b>Transcripción local</b>Whisper transcribe en tu PC; el audio no sale de él</li>
           <li><b>Acta con IA</b>Resumen · Debate · Decisiones · Tareas · Pendientes</li>
           <li><b>Guardar como nota</b>Revisa, edita y guárdala en tus notas</li>
@@ -514,7 +539,7 @@ Clave de prueba sk-proj-AbCdEf1234567890xyzLMN</textarea>
             <h2>Dudas habituales</h2>
             <details>
               <summary>¿Puedo usarlas sin IA?</summary>
-              <p>Sí. En MUZ, la reproducción, la grabación, la captura, la compresión y la edición, y en YUMO, las notas, los recordatorios, la búsqueda, AI Paste, la grabación y la transcripción funcionan sin conexión a una IA. El chat de IA, los Workflows, las actas con IA y MUZ AI sí la necesitan.</p>
+              <p>Sí. En MUZ, la reproducción, la grabación, la captura, la compresión y la edición, y en YUMO, las notas, los recordatorios, la búsqueda, AI Paste, la grabación y la transcripción funcionan sin conexión a una IA. El chat de IA, los Workflows, las actas con IA y MUZ AI sí la necesitan. La implementación de YUMO 1.2.0 en preparación también requiere una suscripción mensual para el nuevo chat de IA, las actas con IA, la generación de reglas con IA y la ejecución de Workflows en la instalación de la Store; el acceso a datos existentes es independiente de la suscripción.</p>
             </details>
             <details>
               <summary>¿Qué servicios de IA puedo conectar?</summary>

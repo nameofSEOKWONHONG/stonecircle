@@ -164,6 +164,7 @@
               Music and video playback, screen recording and capture, and video compression and editing, all together.
               No extra codecs to install, and your original files stay untouched.
             </p>
+            <p class="section-intro">Preparing version 1.2.0 as a free download with subscription features. Cloud, screen recording, video compression, video editing, image merging and AI features require a subscription; local music and video playback, libraries and playlists, link downloads and URL playback, screen capture and photo viewing are free. Failed, unconfirmed or expired subscription checks block new subscription tasks and request that ongoing tasks stop. Completed files and account settings are kept. AI provider charges are separate. Review the price, billing period, trial and renewal terms in the Microsoft purchase window.</p>
             <div class="btn-row">
               <a class="btn btn-muz" href="https://apps.microsoft.com/detail/9NM8542VXQTM" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>
@@ -216,6 +217,7 @@
             <h3>Music and video playback</h3>
             <p>Play MP3, WAV, M4A and other music plus your videos right away. No separate codecs or VLC install needed.</p>
             <ul>
+              <li>Direct playback of m3u8 (HLS) and MP4 URLs</li>
               <li>Shuffle and repeat, playlists and photo slideshows</li>
               <li>Full screen, and a mini player that keeps going on other pages</li>
               <li>External and embedded subtitles, AI translation of SRT files</li>
@@ -252,6 +254,7 @@
             <p>Place several videos on a timeline, then trim, split, arrange tracks and add fades before saving a new file.</p>
             <ul>
               <li>Export the current frame as an image</li>
+              <li>Image merge: drop image files at original size, arrange, resize and rotate them freely, then merge them into one PNG or JPEG (zoom, pan, grid arrangement, clear all)</li>
               <li>Upload the edited video straight to YouTube</li>
             </ul>
           </article>
@@ -370,6 +373,14 @@
             <p>Combine a question, documents, web search and specific web pages. At the scheduled time the AI gathers the material, writes it up and delivers a new note.</p>
           </article>
           <article class="feature reveal">
+            <h3>Free base features and monthly subscription (preparing 1.2.0)</h3>
+            <p>YUMO is preparing a free base app with a monthly subscription. Notes, alarms, JSON backup and access to existing data remain free. New AI chat, AI meeting minutes, AI-generated masking rules and Workflow execution in the Store installation require an active monthly subscription. Your AI API key and provider charges are separate; a subscription lookup failure does not block free features. Recording, local transcription and masking with existing rules are also free. Ongoing tasks can still finish and save their results.</p>
+          </article>
+          <article class="feature reveal">
+            <h3>Memo JSON backup (preparing 1.2.0)</h3>
+            <p>Export saved notes, alarms and Workflows from Settings as JSON. Import updates matching IDs and adds new ones, preserving items absent from the file. New or changed Workflows are disabled. App settings, AI connections and cloud accounts are not included.</p>
+          </article>
+          <article class="feature reveal">
             <div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
             <h3>AI Paste</h3>
             <p>The moment you paste into an AI chat site, YUMO hides card numbers, email addresses, API keys, private keys and passwords, plus Korean resident registration and phone numbers.</p>
@@ -382,11 +393,25 @@
             <div class="ico"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/></svg></div>
             <h3>Meeting minutes</h3>
             <p>Record your microphone and system audio together, transcribe on your PC with Whisper, then let the AI organize a summary, decisions and action items.</p>
+            <ul>
+              <li>Transcribe existing audio files too: WAV, MP3, M4A, MP4 and more</li>
+              <li>Download audio from OneDrive or Google Drive and transcribe it right away</li>
+              <li>See the Recordings folder size and delete everything at once</li>
+            </ul>
+          </article>
+          <article class="feature reveal">
+            <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 13h8M9 17h6"/></svg></div>
+            <h3>PDF merge · PDF viewer</h3>
+            <p>See your PDFs as cards with a first-page thumbnail, drag them into order and merge them into a new PDF. Everything is processed on your PC.</p>
+            <ul>
+              <li>Preview a card, move it earlier or later</li>
+              <li>View PDFs from data sources (local, OneDrive, Google Drive) with page navigation, zoom and search (up to 64 MiB, requires WebView2 Runtime)</li>
+            </ul>
           </article>
         </div>
 
         <ol class="flow reveal" aria-label="How meeting minutes are made">
-          <li><b>Record</b>Microphone + system audio in one file</li>
+          <li><b>Record or import</b>Microphone + system audio, or an audio file from your PC or cloud</li>
           <li><b>Local transcription</b>Whisper transcribes on your PC; audio never leaves it</li>
           <li><b>AI minutes</b>Summary · Discussion · Decisions · Action items · Open issues</li>
           <li><b>Save as a note</b>Review, edit and keep it in your notes</li>
@@ -514,7 +539,7 @@ Test key sk-proj-AbCdEf1234567890xyzLMN</textarea>
             <h2>Questions</h2>
             <details>
               <summary>Can I use them without AI?</summary>
-              <p>Yes. MUZ playback, recording, capture, compression and editing, and YUMO notes, reminders, search, AI Paste, recording and transcription all work without an AI connection. AI chat, Workflows, AI meeting minutes and MUZ AI need one.</p>
+              <p>Yes. MUZ playback, recording, capture, compression and editing, and YUMO notes, reminders, search, AI Paste, recording and transcription all work without an AI connection. AI chat, Workflows, AI meeting minutes and MUZ AI need one. The YUMO 1.2.0 implementation in preparation also requires a monthly subscription for new AI chat, AI meeting minutes, AI-generated rules and Workflow execution in the Store installation; access to existing data is independent of subscription status.</p>
             </details>
             <details>
               <summary>Which AI services can I connect?</summary>

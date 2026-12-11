@@ -66,18 +66,27 @@
     <h2>2. Information stored on your PC</h2>
     <h3>MUZ</h3>
     <ul>
+      <li>Subscription (preparing 1.2.0): Windows Store APIs retrieve the current Store account’s add-on entitlement, expiration and price, and open Microsoft purchase UI when requested. Microsoft handles payment, renewal and cancellation; the app does not store card details. Media files, AI conversations and API keys are not sent for subscription checks or purchases, and no activation flag is stored in app DB/JSON. The Store may provide cached offline licenses. AI provider charges are separate.</li>
       <li>Library and playlists, volume and recent tracks, display settings and cloud connection status: a local database in <code>%LOCALAPPDATA%\MUZ</code></li>
       <li>Screen recordings, captures, and compressed or edited videos: your Windows Videos and Pictures folders</li>
+      <li>Image merge: dropped images and each object's position, size and rotation are processed locally on your PC and are not uploaded. Save the result as PNG or JPEG to a location you choose; originals are preserved. "Clear all" only removes the layout from the board and never deletes original files. The layout is discarded when the app closes.</li>
       <li>AI conversations are not saved; they disappear when you start a new chat or close the app.</li>
     </ul>
     <h3>YUMO</h3>
     <ul>
+      <li>Monthly subscription (preparing 1.2.0): base app features are separate from subscription features. Windows Store APIs retrieve entitlement, expiration and price for the configured add-on associated with the current Store account and open Microsoft purchase UI only when requested. Microsoft handles payment and renewal/cancellation; the app does not store card details. Notes, chat content and AI API keys are not sent for subscription checks or purchases. No subscription activation flag is stored in the app database or JSON; the Store may supply cached offline license data. AI provider usage charges are separate.</li>
+      <li>Memo JSON backup (preparing 1.2.0): saved notes, alarms and Workflows are exported to a user-selected local file without encryption. App settings, AI connections and cloud sign-in tokens are not included. When import changes data, a JSON copy of the previous target data is kept under <code>memo-backups</code> in the data folder and is not deleted automatically. Copies made before database migration are stored under <code>migration-backups</code> and may contain connection information protected in the same way as in the existing database. Backups are not sent externally automatically; users manage file storage, sharing and deletion.</li>
+      <li>PDF preview: a temporary copy of the PDF selected from local files or a connected OneDrive or Google Drive account is stored in <code>PdfPreview</code> in the data folder (up to 64 MiB). The original is unchanged; preview does not send the PDF to AI or add it to a search index. Deletion is attempted when replacing or closing the document or exiting; locked copies are retried when preview next initializes. The separate PDF WebView2 profile and cache are stored in <code>PdfViewerWebView</code> in the same data folder and are not shared with the chat browser.</li>
       <li>Notes, schedules, chat history, Workflows, data source list, search indexes and settings: a local database in the YUMO data folder (by default <code>%LOCALAPPDATA%\Yumo</code>; can be changed in Settings)</li>
-      <li>Encrypted text cache of registered cloud documents, cookies and cache of the in-app browser, meeting recordings (WAV) and transcripts, and downloaded Whisper models: the same data folder</li>
+      <li>Encrypted text cache of registered cloud documents, cookies and cache of the in-app browser, meeting recordings (WAV), WAV copies of imported audio files (OneDrive or Google Drive files are downloaded temporarily to Recordings and deleted after conversion) and transcripts, and downloaded Whisper models: the same data folder</li>
+      <li>Projects, work items, assignees, custom properties and templates are stored in the same local database. The project feature does not send this data to AI providers.</li>
     </ul>
     <h3>Both apps</h3>
     <ul>
-      <li>AI service API keys and cloud sign-in tokens are encrypted with Windows data protection (DPAPI), so only the same Windows user on the same PC can decrypt them.</li>
+      <li>AI service API keys, cloud sign-in tokens and MUZ's YouTube stream key are encrypted with Windows data protection (DPAPI), so only the same Windows user on the same PC can decrypt them.</li>
+      <li>Diagnostic log: to help diagnose problems, the apps write app start and exit, errors (error type and location) and the app and Windows versions to text files. MUZ uses <code>%LOCALAPPDATA%\MUZ\logs</code> and YUMO uses <code>%LOCALAPPDATA%\Yumo\logs</code> (this location stays when the data folder is moved), with one file per day and only the newest 14 files kept. Memo and chat text, AI prompts and answers, API keys, sign-in tokens, stream keys and recordings are not recorded; error details may include file paths. Logs are never sent automatically; open the folder from "Diagnostic log" in Settings to view or delete them.</li>
+      <li>YUMO records user operation errors using exception types, HResult, SQLite codes, call locations and stacks, or fixed validation error codes. These records exclude displayed messages and raw exception messages.</li>
+      <li>MUZ live-stream diagnostics also include numeric media timestamps at capture, mixing, encoding and output stages, processing speed, buffer counts, data volumes and time since the last update. These diagnostics do not record video or audio content, server addresses, or stream keys.</li>
       <li>Uninstalling the app or deleting its data folder removes this information. If you chose a custom data folder in YUMO, that folder is not deleted automatically when the app is uninstalled.</li>
     </ul>
 
@@ -98,12 +107,18 @@
       <li>The apps communicate with the OneDrive and Google Drive accounts you sign in to. MUZ browses, plays, downloads, uploads and deletes files; YUMO only lists and reads the files you register.</li>
     </ul>
 
+    <h3>QA report (MUZ and YUMO)</h3>
+    <ul>
+      <li><strong>QA report (F1)</strong>: when you press the submit button, the title, body and attached images you wrote are sent as a GitHub issue together with the app (MUZ or YUMO) version, Windows version, CPU model and installed RAM. User name, device name, serial numbers and logs are not added automatically. Submitted reports may become public, so do not include personal information.</li>
+    </ul>
+
     <h3>MUZ only</h3>
     <ul>
       <li><strong>YouTube upload</strong>: the video you choose and its title, description and similar details are uploaded to YouTube with your Google account.</li>
+      <li>URL playback connects directly to the entered media server and HLS playlist/segment servers. URLs are not stored in the recent playback database, and media files are not saved separately. Servers may receive normal connection information such as your IP address.</li>
       <li><strong>Link download tools</strong>: on first use, the required tools are downloaded from their official GitHub releases, and the app accesses the address you enter. Use it only for content you own or are permitted to download.</li>
-      <li><strong>QA report (F1)</strong>: when you press the submit button, the title, body and attached images you wrote are sent as a GitHub issue together with the MUZ version, Windows version, CPU model and installed RAM. User name, device name, serial numbers and logs are not added automatically. Submitted reports may become public, so do not include personal information.</li>
-      <li>Screen recording, camera preview and microphone recording are processed on your PC only and saved as files.</li>
+      <li><strong>Live streaming</strong>: when you start a live stream, the chosen screen (including the camera window on it), system sound and microphone are encoded in real time and sent with your stream key to the ingest server of the platform you chose (YouTube and Twitch over RTMP, an unencrypted connection; a custom server at the RTMP or RTMPS address you enter). Stream keys and a custom server address are stored on your PC, encrypted for the current Windows user. The bundled GStreamer library handles screen, OS output audio (loopback) and microphone capture, audio mixing, encoding and transmission to that ingest server. The live video is not saved as a file on your PC.</li>
+      <li>Except during live streaming, screen recording, camera preview and microphone recording are processed on your PC only and saved as files.</li>
     </ul>
 
     <h3>YUMO only</h3>

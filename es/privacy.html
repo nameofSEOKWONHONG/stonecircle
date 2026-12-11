@@ -66,18 +66,27 @@
     <h2>2. Información que se guarda en tu PC</h2>
     <h3>MUZ</h3>
     <ul>
+      <li>Suscripción (preparación de 1.2.0): las API de Windows Store consultan los derechos del complemento, la caducidad y el precio de la cuenta actual de Store, y abren la ventana de compra de Microsoft si lo solicitas. Microsoft gestiona el pago, la renovación y la cancelación; la aplicación no guarda datos de tarjeta. No se envían archivos multimedia, conversaciones de IA ni claves de API para consultar o comprar la suscripción, ni se guarda una marca de activación en DB/JSON. Store puede proporcionar licencias sin conexión de su caché. Los cargos del proveedor de IA son independientes.</li>
       <li>Biblioteca y listas de reproducción, volumen y pistas recientes, configuración de pantalla y estado de conexión a la nube: una base de datos local en <code>%LOCALAPPDATA%\MUZ</code></li>
       <li>Grabaciones y capturas de pantalla, y vídeos comprimidos o editados: tus carpetas Vídeos e Imágenes de Windows</li>
+      <li>Combinar imágenes: las imágenes arrastradas y la posición, tamaño y giro de cada objeto se procesan solo en tu PC y no se envían a ningún servicio. Guarda el resultado como PNG o JPEG donde elijas; los originales se conservan. "Borrar todo" solo quita la distribución del tablero y nunca elimina los archivos originales. La distribución desaparece al cerrar la app.</li>
       <li>Las conversaciones con la IA no se guardan; desaparecen al empezar un chat nuevo o al cerrar la app.</li>
     </ul>
     <h3>YUMO</h3>
     <ul>
+      <li>Suscripción mensual (preparación de 1.2.0): las funciones básicas están separadas de las de suscripción. Las API de Windows Store consultan los derechos, la caducidad y el precio del complemento configurado para la cuenta actual de la Store y abren la ventana de compra de Microsoft solo si lo solicitas. Microsoft gestiona el pago y la renovación/cancelación; la aplicación no guarda datos de tarjeta. No se envían notas, conversaciones ni claves de API de IA para estas operaciones. No se guarda una marca de activación en la base de datos ni en JSON; la Store puede proporcionar licencias sin conexión de su caché. Los cargos del proveedor de IA son independientes.</li>
+      <li>Copia JSON de notas (preparación de 1.2.0): las notas guardadas, alarmas y Workflows se exportan sin cifrar a un archivo local que eliges. No se incluyen ajustes de la aplicación, conexiones de IA ni tokens de acceso a la nube. Si una importación modifica datos, se conserva una copia JSON previa de los datos afectados en <code>memo-backups</code>, dentro de la carpeta de datos, sin borrado automático. Las copias previas a la migración de la base de datos se guardan en <code>migration-backups</code> y pueden contener información de conexión protegida igual que en la base de datos existente. Las copias no se envían automáticamente a servicios externos; tú gestionas su almacenamiento, uso compartido y eliminación.</li>
+      <li>Vista previa de PDF: una copia temporal del PDF seleccionado de los archivos locales o de una cuenta conectada de OneDrive o Google Drive se guarda en <code>PdfPreview</code>, en la carpeta de datos (hasta 64 MiB). El original no cambia; la vista previa no envía el PDF a la IA ni lo añade al índice de búsqueda. Se intenta borrar la copia al sustituir o cerrar el documento o salir; las copias bloqueadas se vuelven a limpiar al inicializar la siguiente vista previa. El perfil y la caché de WebView2 para PDF se guardan en <code>PdfViewerWebView</code>, en la misma carpeta de datos, sin compartirse con el navegador del chat.</li>
       <li>Notas, programaciones, historial de chat, Workflows, lista de orígenes de datos, índices de búsqueda y configuración: una base de datos local en la carpeta de datos de YUMO (por defecto <code>%LOCALAPPDATA%\Yumo</code>; se puede cambiar en Configuración)</li>
-      <li>Caché cifrada del texto de los documentos de la nube registrados, cookies y caché del navegador integrado, grabaciones de reuniones (WAV) y transcripciones, y modelos Whisper descargados: la misma carpeta de datos</li>
+      <li>Caché cifrada del texto de los documentos de la nube registrados, cookies y caché del navegador integrado, grabaciones de reuniones (WAV), copias WAV de archivos de audio importados (los archivos de OneDrive o Google Drive se descargan temporalmente en Recordings y se eliminan tras la conversión) y transcripciones, y modelos Whisper descargados: la misma carpeta de datos</li>
+      <li>Los proyectos, tareas, responsables, propiedades personalizadas y plantillas se guardan en la misma base de datos local. Esta función no envía estos datos a proveedores de IA.</li>
     </ul>
     <h3>Ambas apps</h3>
     <ul>
-      <li>Las claves de API de servicios de IA y los tokens de inicio de sesión en la nube se cifran con la protección de datos de Windows (DPAPI), de modo que solo el mismo usuario de Windows en el mismo PC puede descifrarlos.</li>
+      <li>Las claves de API de servicios de IA, los tokens de inicio de sesión en la nube y la clave de transmisión de YouTube de MUZ se cifran con la protección de datos de Windows (DPAPI), de modo que solo el mismo usuario de Windows en el mismo PC puede descifrarlos.</li>
+      <li>Registro de diagnóstico: para ayudar a diagnosticar problemas, las apps guardan en archivos de texto el inicio y cierre de la app, los errores (tipo y ubicación del error) y las versiones de la app y de Windows. MUZ usa <code>%LOCALAPPDATA%\MUZ\logs</code> y YUMO usa <code>%LOCALAPPDATA%\Yumo\logs</code> (esta ubicación se mantiene aunque muevas la carpeta de datos), con un archivo por día y solo los 14 más recientes. No se registran el texto de notas y chats, las preguntas y respuestas de IA, las claves de API, los tokens de inicio de sesión, las claves de transmisión ni las grabaciones; los detalles de los errores pueden incluir rutas de archivo. Los registros nunca se envían automáticamente; abre la carpeta desde "Registro de diagnóstico" en Configuración para verlos o borrarlos.</li>
+      <li>YUMO registra los errores de las operaciones con tipos de excepción, HResult, códigos de SQLite, ubicaciones y pilas de llamadas, o códigos fijos de validación. Estos registros excluyen los mensajes mostrados y los mensajes originales de las excepciones.</li>
+      <li>El diagnóstico de las emisiones de MUZ también incluye marcas de tiempo de vídeo y audio en las etapas de captura, mezcla, codificación y salida, velocidad de procesamiento, recuentos de búferes, volúmenes de datos y tiempo desde la última actualización. Este diagnóstico no registra el contenido del vídeo o audio, las direcciones de los servidores ni las claves de transmisión.</li>
       <li>Al desinstalar la app o borrar su carpeta de datos se elimina esta información. Si elegiste una carpeta de datos personalizada en YUMO, esa carpeta no se borra automáticamente al desinstalar.</li>
     </ul>
 
@@ -98,12 +107,18 @@
       <li>Las apps se comunican con las cuentas de OneDrive y Google Drive en las que inicies sesión. MUZ explora, reproduce, descarga, sube y elimina archivos; YUMO solo lista y lee los archivos que registres.</li>
     </ul>
 
+    <h3>Informe de QA (MUZ y YUMO)</h3>
+    <ul>
+      <li><strong>Informe de QA (F1)</strong>: al pulsar el botón de envío, el título, el texto y las imágenes adjuntas que escribiste se envían como incidencia de GitHub junto con la versión de la app (MUZ o YUMO), la versión de Windows, el modelo de CPU y la RAM instalada. No se añaden automáticamente el nombre de usuario, el nombre del equipo, números de serie ni registros. Los informes enviados pueden ser públicos, así que no incluyas datos personales.</li>
+    </ul>
+
     <h3>Solo MUZ</h3>
     <ul>
       <li><strong>Subida a YouTube</strong>: el vídeo que elijas y su título, descripción y datos similares se suben a YouTube con tu cuenta de Google.</li>
+      <li>La reproducción por URL conecta directamente con el servidor indicado y los servidores de listas y segmentos HLS. Las URL no se guardan en la base de datos del historial y no se guardan archivos multimedia por separado. Los servidores pueden recibir datos habituales de conexión, como tu dirección IP.</li>
       <li><strong>Herramientas de descarga por enlace</strong>: al usarlas por primera vez, se descargan desde sus versiones oficiales en GitHub, y la app accede a la dirección que introduzcas. Úsalas solo con contenido que te pertenezca o que se permita descargar.</li>
-      <li><strong>Informe de QA (F1)</strong>: al pulsar el botón de envío, el título, el texto y las imágenes adjuntas que escribiste se envían como incidencia de GitHub junto con la versión de MUZ, la versión de Windows, el modelo de CPU y la RAM instalada. No se añaden automáticamente el nombre de usuario, el nombre del equipo, números de serie ni registros. Los informes enviados pueden ser públicos, así que no incluyas datos personales.</li>
-      <li>La grabación de pantalla, la vista previa de la cámara y la grabación del micrófono se procesan solo en tu PC y se guardan como archivos.</li>
+      <li><strong>Transmisión en directo</strong>: al iniciar una emisión, la pantalla elegida (incluida la ventana de cámara sobre ella), el sonido del sistema y el micrófono se codifican en tiempo real y se envían con tu clave de transmisión al servidor de ingesta de la plataforma elegida (YouTube y Twitch por RTMP, conexión sin cifrar; un servidor personalizado en la dirección RTMP o RTMPS que introduzcas). Las claves y la dirección de un servidor personalizado se guardan en tu PC cifradas para el usuario actual de Windows. La biblioteca GStreamer incluida captura la pantalla, el audio de salida del sistema (bucle) y el micrófono, mezcla el audio, codifica y transmite a ese servidor de ingesta. El vídeo del directo no se guarda como archivo en tu PC.</li>
+      <li>Salvo durante un directo de YouTube, la grabación de pantalla, la vista previa de la cámara y la grabación del micrófono se procesan solo en tu PC y se guardan como archivos.</li>
     </ul>
 
     <h3>Solo YUMO</h3>
