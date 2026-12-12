@@ -421,6 +421,205 @@ p {
   background: var(--bg-alt);
 }
 
+/* DBTOLOGY / ShareDeskStream explanatory illustrations */
+.product-illustration {
+  margin: 36px 0 0;
+}
+
+.product-illustration figcaption {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.diagram-window {
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.diagram-title, .diagram-footer, .diagram-tab {
+  padding: 14px 20px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--line);
+}
+
+.diagram-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-weight: 700;
+}
+
+.diagram-title span, .diagram-footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.diagram-footer {
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.db-diagram {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(180px, 0.65fr);
+}
+
+.diagram-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 12px;
+  border-right: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.diagram-sidebar span {
+  padding: 8px;
+}
+
+.diagram-sidebar .selected, .diagram-node {
+  background: var(--bg-alt);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.diagram-editor {
+  min-width: 0;
+}
+
+.diagram-editor pre {
+  margin: 0;
+  padding: 24px 20px;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.diagram-editor code span {
+  color: var(--yumo);
+  font-weight: 700;
+}
+
+.diagram-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.diagram-table th, .diagram-table td {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.diagram-graph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  border-left: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.diagram-node {
+  width: 100%;
+  padding: 12px;
+}
+
+.stream-diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+
+.diagram-pc, .diagram-transfer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.diagram-pc > span, .diagram-transfer {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.diagram-transfer > span:first-child {
+  font-size: 2rem;
+}
+
+.diagram-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--bg);
+  border: 6px solid var(--line);
+  border-radius: 10px;
+}
+
+.screen-panel {
+  position: absolute;
+  inset: 12% 65% 12% 7%;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+}
+
+.screen-lines {
+  position: absolute;
+  inset: 18% 10% 40% 42%;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 3px, transparent 3px 15px);
+}
+
+.screen-change {
+  position: absolute;
+  inset: 60% 12% 12% 55%;
+  background: var(--bg-alt);
+  border: 2px dashed var(--yumo);
+  border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  .db-diagram {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .diagram-sidebar {
+    display: none;
+  }
+
+  .diagram-graph {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stream-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px;
+  }
+
+  .diagram-pc {
+    width: 100%;
+    max-width: 360px;
+    margin: auto;
+  }
+
+  .diagram-transfer > span:first-child {
+    transform: rotate(90deg);
+  }
+}
+
 .split {
   display: grid;
   grid-template-columns: 1fr;

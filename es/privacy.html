@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="es" href="https://nameofseokwonhong.github.io/stonecircle/es/privacy.html">
   <link rel="alternate" hreflang="x-default" href="https://nameofseokwonhong.github.io/stonecircle/en/privacy.html">
   <link rel="icon" href="../assets/img/muz-logo.png">
-  <link rel="stylesheet" href="../assets/css/site.css?v=3">
+  <link rel="stylesheet" href="../assets/css/site.css?v=4">
 </head>
 <body>
   <!-- Traducción de ../privacy.html (coreano). Mantener los tres idiomas sincronizados. -->
@@ -66,7 +66,7 @@
     <h2>2. Información que se guarda en tu PC</h2>
     <h3>MUZ</h3>
     <ul>
-      <li>Suscripción (preparación de 1.2.0): las API de Windows Store consultan los derechos del complemento, la caducidad y el precio de la cuenta actual de Store, y abren la ventana de compra de Microsoft si lo solicitas. Microsoft gestiona el pago, la renovación y la cancelación; la aplicación no guarda datos de tarjeta. No se envían archivos multimedia, conversaciones de IA ni claves de API para consultar o comprar la suscripción, ni se guarda una marca de activación en DB/JSON. Store puede proporcionar licencias sin conexión de su caché. Los cargos del proveedor de IA son independientes.</li>
+      <li>Suscripción: las API de Windows Store consultan los derechos del complemento, la caducidad y el precio de la cuenta actual de Store, y abren la ventana de compra de Microsoft si lo solicitas. Microsoft gestiona el pago, la renovación y la cancelación; la aplicación no guarda datos de tarjeta. No se envían archivos multimedia, conversaciones de IA ni claves de API para consultar o comprar la suscripción, ni se guarda una marca de activación en DB/JSON. Store puede proporcionar licencias sin conexión de su caché. Los cargos del proveedor de IA son independientes.</li>
       <li>Biblioteca y listas de reproducción, volumen y pistas recientes, configuración de pantalla y estado de conexión a la nube: una base de datos local en <code>%LOCALAPPDATA%\MUZ</code></li>
       <li>Grabaciones y capturas de pantalla, y vídeos comprimidos o editados: tus carpetas Vídeos e Imágenes de Windows</li>
       <li>Combinar imágenes: las imágenes arrastradas y la posición, tamaño y giro de cada objeto se procesan solo en tu PC y no se envían a ningún servicio. Guarda el resultado como PNG o JPEG donde elijas; los originales se conservan. "Borrar todo" solo quita la distribución del tablero y nunca elimina los archivos originales. La distribución desaparece al cerrar la app.</li>
@@ -74,8 +74,8 @@
     </ul>
     <h3>YUMO</h3>
     <ul>
-      <li>Suscripción mensual (preparación de 1.2.0): las funciones básicas están separadas de las de suscripción. Las API de Windows Store consultan los derechos, la caducidad y el precio del complemento configurado para la cuenta actual de la Store y abren la ventana de compra de Microsoft solo si lo solicitas. Microsoft gestiona el pago y la renovación/cancelación; la aplicación no guarda datos de tarjeta. No se envían notas, conversaciones ni claves de API de IA para estas operaciones. No se guarda una marca de activación en la base de datos ni en JSON; la Store puede proporcionar licencias sin conexión de su caché. Los cargos del proveedor de IA son independientes.</li>
-      <li>Copia JSON de notas (preparación de 1.2.0): las notas guardadas, alarmas y Workflows se exportan sin cifrar a un archivo local que eliges. No se incluyen ajustes de la aplicación, conexiones de IA ni tokens de acceso a la nube. Si una importación modifica datos, se conserva una copia JSON previa de los datos afectados en <code>memo-backups</code>, dentro de la carpeta de datos, sin borrado automático. Las copias previas a la migración de la base de datos se guardan en <code>migration-backups</code> y pueden contener información de conexión protegida igual que en la base de datos existente. Las copias no se envían automáticamente a servicios externos; tú gestionas su almacenamiento, uso compartido y eliminación.</li>
+      <li>Suscripción mensual: las funciones básicas están separadas de las de suscripción. Las API de Windows Store consultan los derechos, la caducidad y el precio del complemento configurado para la cuenta actual de la Store y abren la ventana de compra de Microsoft solo si lo solicitas. Microsoft gestiona el pago y la renovación/cancelación; la aplicación no guarda datos de tarjeta. No se envían notas, conversaciones ni claves de API de IA para estas operaciones. No se guarda una marca de activación en la base de datos ni en JSON; la Store puede proporcionar licencias sin conexión de su caché. Los cargos del proveedor de IA son independientes.</li>
+      <li>Copia JSON de notas: las notas guardadas, alarmas y Workflows se exportan sin cifrar a un archivo local que eliges. No se incluyen ajustes de la aplicación, conexiones de IA ni tokens de acceso a la nube. Si una importación modifica datos, se conserva una copia JSON previa de los datos afectados en <code>memo-backups</code>, dentro de la carpeta de datos, sin borrado automático. Las copias previas a la migración de la base de datos se guardan en <code>migration-backups</code> y pueden contener información de conexión protegida igual que en la base de datos existente. Las copias no se envían automáticamente a servicios externos; tú gestionas su almacenamiento, uso compartido y eliminación.</li>
       <li>Vista previa de PDF: una copia temporal del PDF seleccionado de los archivos locales o de una cuenta conectada de OneDrive o Google Drive se guarda en <code>PdfPreview</code>, en la carpeta de datos (hasta 64 MiB). El original no cambia; la vista previa no envía el PDF a la IA ni lo añade al índice de búsqueda. Se intenta borrar la copia al sustituir o cerrar el documento o salir; las copias bloqueadas se vuelven a limpiar al inicializar la siguiente vista previa. El perfil y la caché de WebView2 para PDF se guardan en <code>PdfViewerWebView</code>, en la misma carpeta de datos, sin compartirse con el navegador del chat.</li>
       <li>Notas, programaciones, historial de chat, Workflows, lista de orígenes de datos, índices de búsqueda y configuración: una base de datos local en la carpeta de datos de YUMO (por defecto <code>%LOCALAPPDATA%\Yumo</code>; se puede cambiar en Configuración)</li>
       <li>Caché cifrada del texto de los documentos de la nube registrados, cookies y caché del navegador integrado, grabaciones de reuniones (WAV), copias WAV de archivos de audio importados (los archivos de OneDrive o Google Drive se descargan temporalmente en Recordings y se eliminan tras la conversión) y transcripciones, y modelos Whisper descargados: la misma carpeta de datos</li>
@@ -151,7 +151,9 @@
       <a href="https://apps.microsoft.com/detail/9N14128PJ0QF" target="_blank" rel="noopener">YUMO</a>.
     </p>
     <p class="muted">Si esta traducción difiere del original en coreano, prevalece la versión coreana.</p>
-  </main>
+      <h3>Consejos de pantalla</h3>
+    <p>Al iniciar el usuario, se envían toda la pantalla del monitor seleccionado y sus instrucciones a la conexión de IA guardada y seleccionada. El intervalo predeterminado es de 10 segundos (ajustable de 3 a 300) y espera la respuesta anterior. Otras aplicaciones e información sensible pueden estar visibles. Compartir continúa en otras páginas hasta detenerlo. No se escriben capturas, consejos ni instrucciones en archivos ni en la base de datos. Se requieren un modelo con imágenes y acceso mediante suscripción a IA; puede haber cargos del proveedor. No se reinicia automáticamente.</p>
+</main>
 
   <footer class="footer">
     <div class="wrap">

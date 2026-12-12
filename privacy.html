@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="es" href="https://nameofseokwonhong.github.io/stonecircle/es/privacy.html">
   <link rel="alternate" hreflang="x-default" href="https://nameofseokwonhong.github.io/stonecircle/en/privacy.html">
   <link rel="icon" href="assets/img/muz-logo.png">
-  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="stylesheet" href="assets/css/site.css?v=4">
 </head>
 <body>
   <!--
@@ -70,7 +70,7 @@
     <h2>2. PC에 저장하는 정보</h2>
     <h3>MUZ</h3>
     <ul>
-      <li>구독(1.2.0 출시 준비): Windows Store API로 현재 Store 계정의 추가 상품 사용권·만료·가격을 조회하고 사용자가 요청하면 Microsoft 구매 창을 엽니다. Microsoft가 결제·갱신·취소를 처리하며 앱은 카드 정보를 저장하지 않습니다. 구독 확인·구매에 미디어 파일·AI 대화·API 키를 보내지 않고 앱 DB/JSON에 구독 활성 값을 저장하지 않습니다. Store가 제공하는 오프라인 라이선스 캐시를 사용할 수 있으며 AI 공급자 사용료는 별도입니다.</li>
+      <li>구독: Windows Store API로 현재 Store 계정의 추가 상품 사용권·만료·가격을 조회하고 사용자가 요청하면 Microsoft 구매 창을 엽니다. Microsoft가 결제·갱신·취소를 처리하며 앱은 카드 정보를 저장하지 않습니다. 구독 확인·구매에 미디어 파일·AI 대화·API 키를 보내지 않고 앱 DB/JSON에 구독 활성 값을 저장하지 않습니다. Store가 제공하는 오프라인 라이선스 캐시를 사용할 수 있으며 AI 공급자 사용료는 별도입니다.</li>
       <li>라이브러리·플레이리스트 목록, 볼륨과 최근 곡, 화면 설정, 클라우드 연결 상태: <code>%LOCALAPPDATA%\MUZ</code>의 로컬 데이터베이스</li>
       <li>화면 녹화·캡처·압축·편집 결과: Windows의 동영상·사진 폴더</li>
       <li>이미지 병합: 끌어 놓은 이미지와 객체별 위치·크기·회전은 PC 안에서만 처리하며 외부로 전송하지 않습니다. 결과는 선택한 경로에 PNG·JPG로 저장하고 원본은 보존합니다. "모두 지우기"는 작업판의 배치만 제거하며 원본 파일을 삭제하지 않습니다. 배치 내용은 앱 종료 시 사라집니다.</li>
@@ -78,8 +78,8 @@
     </ul>
     <h3>YUMO</h3>
     <ul>
-      <li>월간 구독(1.2.0 출시 준비): 앱 기본 기능과 구독 기능을 분리합니다. 앱은 Windows Store API를 통해 현재 Store 계정에 연결된 해당 추가 상품의 사용권·유효기간·가격을 조회하고 사용자가 요청하면 Microsoft 구매 창을 엽니다. 결제 정보와 갱신/취소는 Microsoft가 처리하며 앱은 카드 정보를 저장하지 않습니다. 구독 확인/구매에 메모·대화 본문이나 AI API 키를 보내지 않습니다. 앱 DB/JSON에 구독 활성 값을 저장하지 않으며 Store가 제공하는 오프라인 라이선스 캐시를 사용할 수 있습니다. AI 제공자 사용료는 별도입니다.</li>
-      <li>메모 JSON 백업(1.2.0 출시 준비): 사용자가 선택한 로컬 파일로 저장된 메모·알람·Workflow를 내보내며 파일은 암호화하지 않습니다. 앱 설정·AI 연결·클라우드 로그인 토큰은 포함하지 않습니다. 가져오기에서 변경이 있으면 적용 전 대상 데이터의 JSON 사본을 데이터 폴더의 <code>memo-backups</code>에 보관하며 자동 삭제하지 않습니다. DB 이전 전 사본은 <code>migration-backups</code>에 저장하며 기존 DB와 동일하게 보호된 연결 정보가 포함될 수 있습니다. 백업은 자동으로 외부 전송하지 않으며 파일의 보관·공유·삭제는 사용자가 관리합니다.</li>
+      <li>월간 구독: 앱 기본 기능과 구독 기능을 분리합니다. 앱은 Windows Store API를 통해 현재 Store 계정에 연결된 해당 추가 상품의 사용권·유효기간·가격을 조회하고 사용자가 요청하면 Microsoft 구매 창을 엽니다. 결제 정보와 갱신/취소는 Microsoft가 처리하며 앱은 카드 정보를 저장하지 않습니다. 구독 확인/구매에 메모·대화 본문이나 AI API 키를 보내지 않습니다. 앱 DB/JSON에 구독 활성 값을 저장하지 않으며 Store가 제공하는 오프라인 라이선스 캐시를 사용할 수 있습니다. AI 제공자 사용료는 별도입니다.</li>
+      <li>메모 JSON 백업: 사용자가 선택한 로컬 파일로 저장된 메모·알람·Workflow를 내보내며 파일은 암호화하지 않습니다. 앱 설정·AI 연결·클라우드 로그인 토큰은 포함하지 않습니다. 가져오기에서 변경이 있으면 적용 전 대상 데이터의 JSON 사본을 데이터 폴더의 <code>memo-backups</code>에 보관하며 자동 삭제하지 않습니다. DB 이전 전 사본은 <code>migration-backups</code>에 저장하며 기존 DB와 동일하게 보호된 연결 정보가 포함될 수 있습니다. 백업은 자동으로 외부 전송하지 않으며 파일의 보관·공유·삭제는 사용자가 관리합니다.</li>
       <li>PDF 미리보기: 로컬 또는 사용자가 연결한 OneDrive·Google Drive에서 선택한 PDF의 임시 사본을 데이터 폴더의 <code>PdfPreview</code>에 저장합니다(최대 64 MiB). 원본은 변경하지 않으며 AI로 보내거나 검색 인덱스에 넣지 않습니다. 문서 교체·닫기·종료 때 삭제를 시도하고 잠겨 남은 사본은 다음 미리보기 초기화 때 정리합니다. PDF 전용 WebView2 프로필·캐시는 같은 데이터 폴더의 <code>PdfViewerWebView</code>에 저장하며 채팅 브라우저와 공유하지 않습니다.</li>
       <li>메모, 일정, 대화 기록, Workflow, 데이터 소스 목록, 검색용 인덱스, 설정: YUMO 데이터 폴더(기본 <code>%LOCALAPPDATA%\Yumo</code>, 설정에서 변경 가능)의 로컬 데이터베이스</li>
       <li>등록한 클라우드 문서에서 추출한 본문 캐시(암호화), 앱 내 브라우저의 쿠키·캐시, 회의 녹음(WAV)·가져온 오디오 파일의 WAV 사본(OneDrive·Google Drive 파일은 Recordings에 임시로 내려받아 변환한 뒤 삭제)과 전사본, 내려받은 Whisper 모델: 같은 데이터 폴더</li>
@@ -153,7 +153,9 @@
       문의는 Microsoft Store의 <a href="https://apps.microsoft.com/detail/9NM8542VXQTM" target="_blank" rel="noopener">MUZ</a> 또는
       <a href="https://apps.microsoft.com/detail/9N14128PJ0QF" target="_blank" rel="noopener">YUMO</a> 앱 페이지에 안내된 지원 창구를 이용해 주세요.
     </p>
-  </main>
+      <h3>화면 조언</h3>
+    <p>사용자가 시작하면 선택한 모니터 전체 화면과 사용자 지시를 저장된 선택 AI 연결로 보냅니다. 기본 10초(3~300초 설정 가능) 간격이며 응답 완료를 기다립니다. 다른 앱·민감 정보가 화면에 포함될 수 있습니다. 다른 페이지에서도 중지할 때까지 공유하며, 화면·조언·지시는 파일/DB에 저장하지 않습니다. 이미지 지원 모델과 AI 구독 권한이 필요하고 제공자 사용료가 발생할 수 있습니다. 앱 재시작 시 자동 시작하지 않습니다. </p>
+</main>
 
   <footer class="footer">
     <div class="wrap">
